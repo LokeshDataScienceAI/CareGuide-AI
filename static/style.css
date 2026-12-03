@@ -1,0 +1,562 @@
+/* ==============================
+   CAREGUIDE AI - PREMIUM UI
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #eef7ff, #ffffff);
+    color: #102d59;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.header {
+    background: #ffffff;
+    padding: 22px 7%;
+    text-align: center;
+    border-bottom: 1px solid #dcecff;
+    box-shadow: 0 4px 18px rgba(20, 90, 160, 0.08);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0759c7;
+    letter-spacing: -1px;
+}
+
+.header p {
+    color: #527397;
+    font-size: 15px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+/* HERO BANNER */
+
+.hero {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow: 0 12px 35px rgba(16, 70, 130, 0.15);
+}
+
+.hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 55px 10px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 32px;
+    color: #064da8;
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 28px 20px;
+    border-radius: 18px;
+    border: 1px solid #d9eaff;
+    box-shadow: 0 7px 22px rgba(20, 90, 160, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 90, 160, 0.15);
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    color: #0759c7;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #536b87;
+}
+
+/* CHATBOT */
+
+.chat-container {
+    max-width: 850px;
+    margin: 20px auto 55px;
+    padding: 38px;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #dcecff;
+    box-shadow: 0 12px 35px rgba(16, 70, 130, 0.12);
+}
+
+.chat-container h2 {
+    text-align: center;
+    color: #0759c7;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.chat-container > p {
+    text-align: center;
+    color: #647b96;
+    margin-bottom: 25px;
+}
+
+/* QUESTION INPUT */
+
+textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 18px;
+    border: 2px solid #d6e8ff;
+    border-radius: 14px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 16px;
+    color: #17365e;
+    background: #f8fbff;
+    transition: border 0.3s;
+}
+
+textarea:focus {
+    border-color: #0879ed;
+    background: #ffffff;
+}
+
+textarea::placeholder {
+    color: #91a6bd;
+}
+
+/* BUTTON */
+
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #0759d4, #08a5e9);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 105, 220, 0.25);
+}
+
+/* ANSWER BOX */
+
+.answer-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f2f8ff;
+    border-left: 5px solid #0879ed;
+    border-radius: 14px;
+}
+
+.answer-box h3 {
+    color: #0759c7;
+    margin-bottom: 15px;
+}
+
+.answer-text {
+    color: #263e5c;
+    font-size: 15px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* CHAT HISTORY DESIGN */
+
+.chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chat-history .answer-box {
+    margin-top: 0;
+    background: #f2f8ff;
+    border-left: 5px solid #0879ed;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+.chat-history .answer-box h3 {
+    color: #0759c7;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.chat-history .answer-box p {
+    color: #263e5c;
+    font-size: 15px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.chat-history .answer-text {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid #dcecff;
+}
+
+/* CLEAR CHAT BUTTON */
+
+.clear-chat-button {
+    background: linear-gradient(90deg, #dc3545, #f06b78);
+    color: white;
+    max-width: 250px;
+    width: 100%;
+    display: block;
+    margin: 25px auto 0;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.clear-chat-button:hover {
+    background: linear-gradient(90deg, #c82333, #dc3545);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.22);
+}
+
+/* ==============================
+   EMERGENCY ALERT DESIGN
+================================ */
+
+.emergency-alert {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #fff1f0;
+    border: 2px solid #dc3545;
+    border-left: 7px solid #dc3545;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(220, 53, 69, 0.12);
+    color: #7f1d1d;
+}
+
+.emergency-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.emergency-heading h2 {
+    font-size: 25px;
+    color: #b91c1c;
+    margin-bottom: 5px;
+}
+
+.emergency-heading h3 {
+    font-size: 19px;
+    color: #991b1b;
+}
+
+.emergency-icon {
+    font-size: 42px;
+}
+
+.emergency-message {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 12px 0;
+    color: #7f1d1d;
+}
+
+.tamil-text {
+    font-size: 16px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.emergency-contact-title {
+    margin: 25px 0 18px;
+    color: #991b1b;
+    font-size: 21px;
+}
+
+.emergency-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.emergency-contact {
+    background: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    padding: 22px 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(180, 30, 30, 0.06);
+}
+
+.emergency-contact h3 {
+    font-size: 30px;
+    color: #b91c1c;
+    margin-bottom: 8px;
+}
+
+.emergency-contact p {
+    color: #6b3030;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.emergency-call-button,
+.emergency-secondary-button {
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 12px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.emergency-call-button {
+    background: #c62828;
+    color: #ffffff;
+}
+
+.emergency-call-button:hover {
+    background: #991b1b;
+    transform: translateY(-2px);
+}
+
+.emergency-secondary-button {
+    background: #0759c7;
+    color: #ffffff;
+}
+
+.emergency-secondary-button:hover {
+    background: #06428f;
+    transform: translateY(-2px);
+}
+
+.emergency-instructions {
+    margin-top: 25px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+}
+
+.emergency-instructions h3 {
+    color: #b91c1c;
+    margin-bottom: 12px;
+}
+
+.emergency-instructions p {
+    color: #7f1d1d;
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.emergency-disclaimer {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #991b1b;
+}
+
+/* MEDICAL SAFETY */
+
+.safety-note {
+    margin: 35px auto;
+    padding: 28px;
+    background: #eaf5ff;
+    border: 1px solid #cce5ff;
+    border-radius: 16px;
+}
+
+.safety-note h3 {
+    color: #0759c7;
+    margin-bottom: 10px;
+}
+
+.safety-note p {
+    color: #536b87;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #082e68;
+    color: #ffffff;
+}
+
+footer p {
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .header {
+        padding: 18px 10px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .hero {
+        border-radius: 12px;
+    }
+
+    .features {
+        padding: 35px 0;
+    }
+
+    .features h2 {
+        font-size: 25px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .chat-container {
+        padding: 22px 16px;
+    }
+
+    .chat-container h2 {
+        font-size: 23px;
+    }
+
+    textarea {
+        font-size: 15px;
+    }
+
+    .chat-history .answer-box {
+        padding: 18px;
+    }
+
+    .chat-history .answer-text {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .clear-chat-button {
+        max-width: 100%;
+    }
+
+    .safety-note {
+        padding: 20px;
+    }
+
+    /* Emergency mobile design */
+
+    .emergency-alert {
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .emergency-heading {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .emergency-heading h2 {
+        font-size: 21px;
+    }
+
+    .emergency-heading h3 {
+        font-size: 16px;
+    }
+
+    .emergency-icon {
+        font-size: 32px;
+    }
+
+    .emergency-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .emergency-contact {
+        padding: 20px;
+    }
+
+    .emergency-contact h3 {
+        font-size: 27px;
+    }
+
+    .emergency-contact-title {
+        font-size: 19px;
+    }
+
+    .emergency-instructions {
+        padding: 15px;
+    }
+
+    .emergency-message,
+    .tamil-text {
+        font-size: 14px;
+        line-height: 1.9;
+    }
+}

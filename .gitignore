@@ -1,0 +1,66 @@
+
+# ==============================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# PYTHON CACHE FILES
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ==============================
+# VIRTUAL ENVIRONMENTS
+# ==============================
+venv/
+env/
+.venv/
+ENV/
+
+# ==============================
+# JUPYTER NOTEBOOK CHECKPOINTS
+# ==============================
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ==============================
+# FLASK SESSION FILES
+# ==============================
+flask_session/
+
+# ==============================
+# IDE SETTINGS
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# LOG FILES
+# ==============================
+*.log
+
+# ==============================
+# OPERATING SYSTEM FILES
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# TEST & COVERAGE FILES
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# BUILD FILES
+# ==============================
+build/
+dist/
+*.egg-info/

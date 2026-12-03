@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareGuide AI | Your Health Companion</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">
+            💙 CareGuide AI
+        </div>
+        <p>Your Health Companion</p>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO BANNER -->
+        <section class="hero">
+            <img
+                src="{{ url_for('static', filename='images/doctor.png') }}"
+                alt="CareGuide AI healthcare project banner"
+                class="hero-banner">
+        </section>
+
+
+        <!-- PROJECT FEATURES -->
+        <section class="features">
+            <h2>Why Choose CareGuide AI?</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <h3>🌐 English & Tamil</h3>
+                    <p>Understand healthcare information in two languages.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🤖 AI Healthcare Q&A</h3>
+                    <p>Ask healthcare-related questions using AI.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📝 Tamil Validation</h3>
+                    <p>Automatic Tamil script checking and correction.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🛡️ Medical Safety</h3>
+                    <p>Healthcare safety guidance and appropriate precautions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🚨 Emergency Support</h3>
+                    <p>Quick access to emergency ambulance and national emergency numbers.</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CHATBOT -->
+        <section class="chat-container">
+
+            <h2>💬 Ask CareGuide AI</h2>
+
+            <p>
+                Enter your healthcare question in English or Tamil.
+            </p>
+
+            <form method="POST" action="/">
+
+                <textarea
+                    name="question"
+                    placeholder="Enter your healthcare question..."
+                    required>{{ user_question }}</textarea>
+
+                <button type="submit">
+                    Ask CareGuide AI →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- EMERGENCY ALERT -->
+        {% if emergency_alert %}
+
+        <section class="emergency-alert" role="alert">
+
+            <div class="emergency-heading">
+
+                <span class="emergency-icon">🚨</span>
+
+                <div>
+                    <h2>MEDICAL EMERGENCY</h2>
+                    <h3>மருத்துவ அவசரநிலை</h3>
+                </div>
+
+            </div>
+
+            <p class="emergency-message">
+                {{ emergency_alert.message }}
+            </p>
+
+            <p class="emergency-message tamil-text">
+                {{ emergency_alert.tamil_message }}
+            </p>
+
+
+            <!-- EMERGENCY CONTACT NUMBERS -->
+            <h3 class="emergency-contact-title">
+                📞 Emergency Helpline Numbers
+            </h3>
+
+            <div class="emergency-contact-grid">
+
+                <!-- 108 AMBULANCE -->
+                <div class="emergency-contact">
+
+                    <h3>🚑 108</h3>
+
+                    <p>Emergency Ambulance</p>
+                    <p>அவசர ஆம்புலன்ஸ் சேவை</p>
+
+                    <a href="tel:108" class="emergency-call-button">
+                        📞 Call 108
+                    </a>
+
+                </div>
+
+
+                <!-- 112 NATIONAL EMERGENCY -->
+                <div class="emergency-contact">
+
+                    <h3>🆘 112</h3>
+
+                    <p>National Emergency Response</p>
+                    <p>தேசிய அவசர உதவி எண்</p>
+
+                    <a href="tel:112" class="emergency-call-button">
+                        📞 Call 112
+                    </a>
+
+                </div>
+
+
+                <!-- 104 HEALTH HELPLINE -->
+                <div class="emergency-contact">
+
+                    <h3>🏥 104</h3>
+
+                    <p>State Health Helpline</p>
+                    <p>மாநில சுகாதார உதவி எண்</p>
+
+                    <a href="tel:104" class="emergency-secondary-button">
+                        📞 Call 104
+                    </a>
+
+                </div>
+
+
+                <!-- 102 AMBULANCE -->
+                <div class="emergency-contact">
+
+                    <h3>🚑 102</h3>
+
+                    <p>Ambulance Service</p>
+                    <p>ஆம்புலன்ஸ் சேவை</p>
+
+                    <a href="tel:102" class="emergency-secondary-button">
+                        📞 Call 102
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMERGENCY INSTRUCTIONS -->
+            <div class="emergency-instructions">
+
+                <h3>⚠️ Important Instructions</h3>
+
+                <p>
+                    {{ emergency_alert.instruction }}
+                </p>
+
+                <p class="tamil-text">
+                    {{ emergency_alert.tamil_instruction }}
+                </p>
+
+            </div>
+
+            <p class="emergency-disclaimer">
+                Do not wait for an AI response during a medical emergency.
+                Contact emergency services immediately.
+            </p>
+
+            <p class="emergency-disclaimer tamil-text">
+                மருத்துவ அவசரநிலையில் AI பதிலுக்காகக் காத்திருக்க வேண்டாம்.
+                உடனடியாக அவசர உதவி எண்ணை அழைக்கவும்.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- CURRENT AI RESPONSE -->
+        {% if formatted_answer %}
+
+        <section class="chat-container">
+
+            <h2>💙 CareGuide AI Response</h2>
+
+            <div class="answer-box">
+
+                <h3>👤 Your Question</h3>
+
+                <p>{{ user_question }}</p>
+
+                <h3>🤖 AI Explanation</h3>
+
+                <div class="answer-text">
+                    {{ formatted_answer | safe }}
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- CHAT HISTORY -->
+        {% if history %}
+
+        <section class="chat-container">
+
+            <h2>📚 Chat History</h2>
+
+            <p>Your previous healthcare conversations.</p>
+
+            <div class="chat-history">
+
+                {% for chat in history %}
+
+                <div class="answer-box">
+
+                    <h3>👤 Your Question</h3>
+
+                    <p>{{ chat.question }}</p>
+
+                    <h3>💙 CareGuide AI Response</h3>
+
+                    <div class="answer-text">
+                        {{ chat.answer | safe }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+                <!-- CLEAR CHAT HISTORY -->
+                <form method="POST" action="{{ url_for('clear_chat') }}">
+
+                    <button type="submit" class="clear-chat-button">
+                        🗑️ Clear Chat History
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- MEDICAL SAFETY NOTICE -->
+        <section class="safety-note">
+
+            <h3>⚕️ Medical Safety Notice</h3>
+
+            <p>
+                CareGuide AI provides educational healthcare information only.
+                It does not replace professional medical advice,
+                diagnosis or treatment. For medical concerns, consult
+                a qualified healthcare professional.
+            </p>
+
+            <p>
+                In a medical emergency in India, call 108 for ambulance
+                assistance or 112 for national emergency response.
+            </p>
+
+            <p>
+                For general health information, contact the 104 health helpline.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 CareGuide AI | Your Health Companion</p>
+
+        <p>English & Tamil Healthcare Information Support</p>
+
+        <p>🚑 Emergency: 108 | 🆘 National Emergency: 112</p>
+
+    </footer>
+
+</body>
+</html>

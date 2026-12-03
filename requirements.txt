@@ -1,0 +1,7 @@
+Flask
+Flask-Session
+google-genai
+python-dotenv
+bleach
+Markdown
+gunicorn
